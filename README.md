@@ -1,6 +1,6 @@
 # Duger vädret?
 
-Webbsida som svarar JA, KANSKE eller NEJ på om vädret duger till öl, tvätt, pulka, cykel med mera.
+Webbsida som svarar på om vädret duger till öl, tvätt, pulka, cykel med mera, dygnet runt, och vilken utrustning som behövs.
 
 - Prognos och snödjup i Sverige: SMHI (CC BY 4.0)
 - Prognos i övriga världen: Open-Meteo (CC BY 4.0, gratis endast för icke-kommersiellt bruk)
