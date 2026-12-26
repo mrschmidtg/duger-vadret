@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ffb81c">
 <link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Duger vädret"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="Duger vädret?"><meta property="og:description" content="JA, KANSKE eller NEJ för ölväder, tvättväder, pulkaväder och tio till."><meta property="og:type" content="website">
+<meta property="og:title" content="Duger vädret?"><meta property="og:description" content="JA, KANSKE eller NEJ för ölväder, tvättväder, pulkaväder och åtta till."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap">
 <style>
@@ -117,13 +117,7 @@ const M=[
  a:svg(`<path d="M0 190L90 70l50 66 46-58 134 130v62H0z" fill="#9fc0d8"/><path d="M90 70l28 37-22 8-14-10-20 12zM186 78l38 37-24 4-16-12-20 8-2-7z" fill="#fff"/><path d="M0 214q160-34 320 0v56H0z" fill="#fff"/><path d="M112 40q10-10 18 6l26 176q0 14-12 12z" fill="#e0342b"/><path d="M208 40q-10-10-18 6l-26 176q0 14 12 12z" fill="#b3221a"/><g stroke="#0c2740" stroke-width="6" stroke-linecap="round"><path d="M78 70l24 158M242 70l-24 158"/></g><g fill="none" stroke="#0c2740" stroke-width="5"><circle cx="100" cy="214" r="10"/><circle cx="220" cy="214" r="10"/></g>`)},
 {id:"drake",n:"Drakväder",q:"Är det drakväder",r:[9,20],len:2,c:["#ff7a1a","#2b1100"],
  f:x=>[rain(x),[Math.min(up(x.w,5,4),dn(x.w,10,13)),x.w<7?"vindstilla":"blåst"],[up(x.T,3,-5),"kyla"]],
- a:svg(`<g fill="#ffb27a"><path d="M10 90a22 22 0 0 1 30-20 30 30 0 0 1 54 6 18 18 0 0 1 6 34H26a18 18 0 0 1-16-20zM220 214a16 16 0 0 1 22-15 22 22 0 0 1 40 5 13 13 0 0 1 4 25h-54a13 13 0 0 1-12-15z"/></g><path d="M206 20l62 70-90 74-52-88z" fill="#1d3fbf"/><path d="M206 20l62 70-90 74z" fill="#142c8c"/><path d="M126 76l142 14M206 20l-28 144" stroke="#fff" stroke-width="4"/><path d="M178 164q-40 20-26 46t-34 28-40 22" fill="none" stroke="#2b1100" stroke-width="4"/><g fill="#ffe14a"><path d="M150 190l-20-10v22zM150 190l20 10-2-22zM118 236l-20-12v24zM118 236l22 8-4-22z"/></g>`)},
-{id:"pol",n:"Pölväder",q:"Är det läge att hoppa i pölar",r:[8,19],len:1,c:["#5b6fd6","#ffffff"],
- f:x=>[[Math.max(x.mm>=.2?2:x.mm>=.1?1:0,x.p>=60?2:x.p>=40?1:0),"brist på pölar"],[up(x.T,4,1.5),"minusgrader"],wind(x,9,13)],
- a:svg(`<ellipse cx="160" cy="232" rx="136" ry="24" fill="#2f3f9c"/><ellipse cx="160" cy="228" rx="104" ry="15" fill="#8fa0ff"/><g fill="#ffd21f"><path d="M92 74h48v92l44 14q12 6 10 26H92zM196 58h44v88l40 14q12 6 10 26h-94z" transform="translate(-34 16)"/></g><g fill="#d9a800"><path d="M58 206h102v14H58zM162 186h94v14h-94z"/><path d="M58 90h48v12H58zM162 74h44v12h-44z"/></g><g fill="#fff"><path d="M30 196q-14-22-4-40 14 18 4 40zM276 214q22-14 22-36-22 12-22 36zM132 236q-6 14 2 22 8-10-2-22zM52 236q-16 4-18 18 16-2 18-18z"/><path d="M250 20q-14 22 0 30 14-8 0-30zM120 12q-12 18 0 26 12-8 0-26zM30 60q-12 18 0 26 12-8 0-26z"/></g>`)},
-{id:"soffa",n:"Soffväder",q:"Är det soffväder",r:[10,23],len:3,c:["#4d3b2f","#fff3e2"],
- f:x=>[[x.p>=45||x.mm>=.2||x.w>=8||x.T<0||x.T>=29||x.c>=7?2:x.c>=5?1:0,"fint väder"]],
- a:svg(`<ellipse cx="160" cy="246" rx="142" ry="10" fill="#35271e"/><path d="M58 96q0-22 22-22h160q22 0 22 22v80H58z" fill="#c8553d"/><path d="M160 74h80q22 0 22 22v80H160z" fill="#ad4430"/><path d="M26 136q0-18 18-18t18 18v44h196v-44q0-18 18-18t18 18v80q0 12-12 12H38q-12 0-12-12z" fill="#e2705a"/><path d="M62 164h98v26H62zM162 164h96v26h-96z" fill="#f08b74"/><path d="M44 228h14v18H44zM262 228h14v18h-14z" fill="#1f1610"/><path d="M150 150q8-26 40-24 36 0 60 34l-12 14h-84z" fill="#f5c542"/><path d="M86 156q0-26 22-26t22 26q0 10-22 10t-22-10z" fill="#2c2c34"/><path d="M90 136l2-18 12 12zM126 136l-2-18-12 12z" fill="#2c2c34"/><path d="M96 148q4 4 8 0M112 148q4 4 8 0" fill="none" stroke="#fff" stroke-width="2.5"/>`)}
+ a:svg(`<g fill="#ffb27a"><path d="M10 90a22 22 0 0 1 30-20 30 30 0 0 1 54 6 18 18 0 0 1 6 34H26a18 18 0 0 1-16-20zM220 214a16 16 0 0 1 22-15 22 22 0 0 1 40 5 13 13 0 0 1 4 25h-54a13 13 0 0 1-12-15z"/></g><path d="M206 20l62 70-90 74-52-88z" fill="#1d3fbf"/><path d="M206 20l62 70-90 74z" fill="#142c8c"/><path d="M126 76l142 14M206 20l-28 144" stroke="#fff" stroke-width="4"/><path d="M178 164q-40 20-26 46t-34 28-40 22" fill="none" stroke="#2b1100" stroke-width="4"/><g fill="#ffe14a"><path d="M150 190l-20-10v22zM150 190l20 10-2-22zM118 236l-20-12v24zM118 236l22 8-4-22z"/></g>`)}
 ];
 const ls={get(k){try{return localStorage.getItem("dv-"+k)}catch{return null}},set(k,v){try{localStorage.setItem("dv-"+k,v)}catch{}}};
 // Plats: n namn, s län eller land, la, lo, cc land, tz tidszon, a alternativt namn
@@ -148,7 +142,7 @@ function parse(j){return j.timeSeries.map(s=>{const d=s.data;return{t:Date.parse
 function parseOM(j){const h=j.hourly;return h.time.map((t,i)=>{const mm=h.precipitation[i]??0;return{t:t*1e3,T:h.temperature_2m[i],w:h.wind_speed_10m[i],rh:h.relative_humidity_2m[i],c:h.cloud_cover[i]/12.5,mm,p:h.precipitation_probability[i]??(mm>.1?70:0),sy:h.weather_code[i]>=95?11:0,sd:h.snow_depth?.[i]}}).filter(x=>x.T!=null&&x.w!=null&&x.rh!=null)}
 function judge(m,day){
  const today=loc(S.now).dn,k={snow:S.snow,cm:S.cm,pos:S.pos,next:(x,n)=>{const l=S.B.filter(y=>y.t>x.t&&y.t<=x.t+n*36e5);return l.length?Math.min(...l.map(y=>Math.min(dn(y.p,30,50),dn(y.mm,.1,.3)))):1}};
- const L=S.B.filter(x=>{const i=(x.dn-today-day)*24+x.h;return i>=m.r[0]&&i<m.r[1]&&x.t>S.now-36e5}).map(x=>{const f=m.f(x,k);if([11,21].includes(x.sy)&&m.id!="soffa")f.unshift([0,"åska"]);const s=Math.min(...f.map(a=>a[0]));return{...x,s,y:f.filter(a=>a[0]==s).map(a=>a[1])}});
+ const L=S.B.filter(x=>{const i=(x.dn-today-day)*24+x.h;return i>=m.r[0]&&i<m.r[1]&&x.t>S.now-36e5}).map(x=>{const f=m.f(x,k);if([11,21].includes(x.sy))f.unshift([0,"åska"]);const s=Math.min(...f.map(a=>a[0]));return{...x,s,y:f.filter(a=>a[0]==s).map(a=>a[1])}});
  const run=q=>{let b=[],c=[];for(const x of L){c=x.s>=q?[...c,x]:[];if(c.length>b.length)b=c}return b.length>=m.len?b:null};
  let w=run(2),v="JA";if(!w){w=run(1);v="KANSKE"}if(!w)v="NEJ";
  const cnt={};if(v=="NEJ"&&L.length&&!L.some(x=>x.s<1))L.forEach(x=>x.y.forEach(y=>cnt[y]=1));L.filter(x=>v=="NEJ"?x.s<1:v=="KANSKE"?w.includes(x)&&x.s==1:0).forEach(x=>x.y.forEach(y=>cnt[y]=(cnt[y]||0)+1));
@@ -161,7 +155,7 @@ function tip(m,r,none){const t=$("tip"),p=t.firstChild,b=t.lastChild;t.hidden=tr
  if(none)return;
  if(m.id=="ol"&&r.v!="JA"){p.textContent=r.v=="NEJ"?"Ta ölen inne i stället.":"Blir det sämre: ta ölen inne.";t.hidden=false;return}
  if(r.v!="NEJ")return;
- const o=M.filter(x=>x!=m).map(x=>[x,judge(x,S.day)]).filter(a=>a[1].v=="JA").sort((a,b)=>(a[0].id=="soffa")-(b[0].id=="soffa"))[0];
+ const o=M.filter(x=>x!=m).map(x=>[x,judge(x,S.day)]).filter(a=>a[1].v=="JA")[0];
  if(o){p.textContent=`Men det är ${o[0].n.toLowerCase()} ${span(o[1].w)}.`;b.textContent="Kör på det i stället";b.dataset.m=o[0].id;b.hidden=false;t.hidden=false}}
 function winter(){const w=$("vin");w.hidden=S.cm==null;if(S.cm==null)return;const mon=sea(loc(S.now).m),at=S.st?` vid ${S.st.n}${S.st.km>=8?", "+S.st.km+" km bort":""}`:S.src=="om"?" enligt beräkning":"";
  w.textContent=S.cm>=1?`Vinter ute: JA. ${S.cm} cm snö${at}.`:[11,0,1].includes(mon)?`Vinter ute: bara i almanackan. 0 cm snö${at}.`:`Vinter ute: NEJ. ${S.st||S.src=="om"?"0 cm snö"+at+".":"Det är sommar."}`}
