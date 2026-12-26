@@ -1,0 +1,24 @@
+{
+ "name": "Duger vädret?",
+ "short_name": "Duger vädret",
+ "lang": "sv",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffb81c",
+ "theme_color": "#ffb81c",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

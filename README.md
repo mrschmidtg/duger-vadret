@@ -1,0 +1,9 @@
+# Duger vädret?
+
+Webbsida som svarar JA, KANSKE eller NEJ på om vädret duger till öl, tvätt, pulka, cykel med mera.
+
+- Prognos och snödjup i Sverige: SMHI (CC BY 4.0)
+- Prognos i övriga världen: Open-Meteo (CC BY 4.0, gratis endast för icke-kommersiellt bruk)
+- Ortnamn: GeoNames (CC BY 4.0)
+
+© 2026. Alla rättigheter förbehållna. Ingen licens ges för kopiering eller återanvändning av kod, texter och bilder.
