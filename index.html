@@ -43,7 +43,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px;font-weight:900}a{color:inher
 <header class="hero band"><div class="in">
 <div class="top"><b>Duger vädret?</b><button id="ort" aria-haspopup="dialog">Stockholm</button>
 <div class="pill" id="dag"><button data-d="0">I dag</button><button data-d="1">I morgon</button></div></div>
-<div class="main" aria-live="polite"><div><h1 id="q">Hämtar vädret</h1><div id="v">…</div><p id="best"></p><div id="grej" hidden><b>Det här behövs</b><ul></ul></div><p id="why"></p><p id="nu" hidden></p><div id="dryck" hidden><b>Gott att dricka</b><ul></ul></div><p id="vin" hidden></p><div id="tip" hidden><p></p><button hidden></button></div>
+<div class="main" aria-live="polite"><div><h1 id="q">Hämtar vädret</h1><div id="v">…</div><p id="best"></p><div id="grej" hidden><b>Det går med</b><ul></ul></div><p id="why"></p><p id="nu" hidden></p><div id="dryck" hidden><b>Gott att dricka</b><ul></ul></div><p id="vin" hidden></p><div id="tip" hidden><p></p><button hidden></button></div>
 <div id="snow" hidden><p>Ligger det snö hos dig?</p><div class="pill"><button data-s="ja">Ja</button><button data-s="nej">Nej</button><button data-s="?">Vet inte</button></div></div></div>
 <div id="art"></div></div>
 <p id="note"></p></div></header>
@@ -157,7 +157,7 @@ function judge(m,day){
  const all=S.B.filter(x=>x.t>S.now-36e5).map(rate),L=all.filter(x=>x.i>=(day?6:-1)&&x.i<28);
  const run=ok=>{let b=[],c=[];for(const x of L){c=ok(x)?[...c,x]:[];if(c.length>b.length)b=c}return b.length>=Math.min(m.len,L.length)&&b.length?b:null};
  let w=run(x=>x.s==2&&x.inr)||run(x=>x.s==2&&x.i>=8&&x.i<25),v="JA";
- if(!w){v="JA, MEN";let best=1e9;for(let n=Math.min(m.len,L.length);n>0&&!w;n--)for(let i=0;i+n<=L.length;i++){const q=L.slice(i,i+n);if(q.some(x=>!x.s))continue;const c=q.reduce((s,x)=>s+x.k,0)/n;if(c<best-.01){best=c;w=q}}
+ if(!w){v="NEJ, MEN";let best=1e9;for(let n=Math.min(m.len,L.length);n>0&&!w;n--)for(let i=0;i+n<=L.length;i++){const q=L.slice(i,i+n);if(q.some(x=>!x.s))continue;const c=q.reduce((s,x)=>s+x.k,0)/n;if(c<best-.01){best=c;w=q}}
   if(w){const G=new Set(w.flatMap(x=>x.g)),K=Math.max(...w.map(x=>x.k)),fits=x=>x&&x.s&&x.k<=K+.01&&x.g.every(a=>G.has(a));let a=L.indexOf(w[0]),b=L.indexOf(w.at(-1));while(fits(L[a-1]))a--;while(fits(L[b+1]))b++;w=L.slice(a,b+1);if(!w.some(x=>x.g.length))v="JA"}}
  if(!w)v="VÄNTA";
  const cnt={};if(!w)L.forEach(x=>cnt[x.bad]=(cnt[x.bad]||0)+1);
@@ -187,12 +187,12 @@ function draw(){
  $("grej").hidden=!r.g.length;$("grej").lastChild.innerHTML=r.g.map(a=>`<li>${a[0].toUpperCase()+a.slice(1)}</li>`).join("");
  const u=r.w||r.L,dr=m.d&&u.length&&(r.w||m.id=="ol"||m.id=="glogg")?m.d(u.reduce((a,x)=>a+x.T,0)/u.length,u[0].m,u[0].h>=18||u[0].h<4):[];
  $("dryck").hidden=!dr.length;$("dryck").lastChild.innerHTML=dr.map(a=>`<li>${a}</li>`).join("");
- const n=r.nu,isNow=n&&r.w&&r.w[0]!=n;$("nu").hidden=!isNow;if(isNow)$("nu").textContent=n.bad?`Just nu: vänta, ${n.bad}.`:n.g.length?`Vill du redan nu? Då behövs ${och(n.g)}.`:"Går bra redan nu också.";
+ const n=r.nu,isNow=n&&r.w&&r.w[0]!=n;$("nu").hidden=!isNow;if(isNow)$("nu").textContent=n.bad?`Just nu: vänta, ${n.bad}.`:n.g.length?`Vill du redan nu? Det går med ${och(n.g)}.`:"Går bra redan nu också.";
  $("art").innerHTML=m.a;$("snow").hidden=S.cm!=null||!["pulka","skid"].includes(m.id);winter();tip(m,r);
  $("th").textContent=m.n+" timme för timme";$("tim").hidden=false;
  $("hrs").innerHTML=r.L.map(x=>`<div class="s${x.s}">${N(x.T)}°<i></i>${hh(x.h)}</div>`).join("");
  $("lst").innerHTML=M.map(o=>{const z=judge(o,S.day);return`<button data-m="${o.id}" aria-pressed="${o==m}" style="background:${o.c[0]}!important;color:${o.c[1]}"><span>${o.n}</span><strong>${z.v}</strong><small>${z.w?span(z.w)+(z.g.length?" · "+z.g[0].split(/,| och /)[0]+(z.g.length>1?" +"+(z.g.length-1):""):""):z.y[0]||""}</small></button>`}).join("");
- S.txt=`${m.n} ${S.P.me?"hos mig":"i "+S.P.n} ${S.day?"i morgon":"i dag"}: ${r.v=="JA, MEN"?"JA, men då behövs "+och(r.g):r.v}. ${$("best").textContent.replace(/\.$/,"")}.`;
+ S.txt=`${m.n} ${S.P.me?"hos mig":"i "+S.P.n} ${S.day?"i morgon":"i dag"}: ${r.v=="NEJ, MEN"?"NEJ, men det går med "+och(r.g):r.v}. ${$("best").textContent.replace(/\.$/,"")}.`;
  const c=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(S.cre);
  $("note").textContent=DEMO?`Demo med sparad SMHI-prognos från ${c}. Den uppdateras inte.`:`Prognos från ${S.src=="om"?"Open-Meteo":"SMHI"}, ${c}${S.P.tz=="Europe/Stockholm"?"":" svensk tid. Klockslagen ovan är lokal tid"}.`}
 async function depth([la,lo]){
