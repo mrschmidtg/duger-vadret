@@ -162,7 +162,11 @@ function judge(m,day){
  if(!w)v="VÄNTA";
  const cnt={};if(!w)L.forEach(x=>cnt[x.bad]=(cnt[x.bad]||0)+1);
  return{v,w,L,g:w?[...new Set(w.flatMap(x=>x.g))]:[],y:Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(a=>a[0]),nu:day?null:L[0],nx:w?null:all.find(x=>x.s&&x.t>S.now)}}
-const hh=h=>String(h).padStart(2,"0"),span=w=>hh(w[0].h)+"–"+hh((w.at(-1).h+1)%24);
+const hh=h=>String(h).padStart(2,"0"),span=w=>w.length>23?"hela dygnet":hh(w[0].h)+"–"+hh((w.at(-1).h+1)%24);
+// Tiden i ord som stämmer med klockan på orten: "nu till 04", "i natt 01–04"
+const nar=w=>w.length>23?"hela dygnet":w[0].t<=S.now?"nu till "+hh((w.at(-1).h+1)%24):(w[0].i>=24?(S.day?"natten efter ":"i natt "):"")+span(w);
+const dagord=()=>{if(S.day)return"i morgon";const h=loc(S.now).h;return h>=22?"i natt":h>=18?"i kväll":"i dag"};
+const klocka=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:S.P.tz,weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(S.now).replace(/^(\S+?),? (?:kl\. )?/,"$1 ");
 const N=n=>String(Math.round(n)).replace("-","−").replace(/^−0$/,"0");
 function desc(w){const T=w.map(x=>x.T),a=N(Math.min(...T)),b=N(Math.max(...T)),av=k=>w.reduce((s,x)=>s+x[k],0)/w.length,p=Math.max(...w.map(x=>x.p)),c=av("c");
  return`${a==b?a:a+" till "+b} grader, ${c<=2?"klart":c<=5?"halvklart":"mulet"}, vind ${N(av("w"))} m/s och ${p<=20?"troligen torrt":p<=45?"viss risk för nederbörd":"nederbörd att vänta"}.`}
@@ -180,9 +184,9 @@ function draw(){
  if(!S.B)return;
  const m=M.find(m=>m.id==S.mode),r=judge(m,S.day),R=document.documentElement.style;
  R.setProperty("--h",m.c[0]);R.setProperty("--hi",m.c[1]);document.querySelector("meta[name=theme-color]").content=m.c[0];
- $("q").textContent=`${m.q} ${S.P.me?"hos dig":"i "+S.P.n} ${S.day?"i morgon":"i dag"}?`;
+ $("q").textContent=`${m.q} ${S.P.me?"hos dig":"i "+S.P.n} ${dagord()}?`;{const o=S.day;S.day=0;const d0=dagord();S.day=o;document.querySelector("#dag button").textContent=d0[0].toUpperCase()+d0.slice(1)}
  $("v").textContent=r.v;$("v").className=r.v=="JA"?"":"long";
- $("best").textContent=r.w?"Bäst "+span(r.w):`${r.y[0]?r.y[0][0].toUpperCase()+r.y[0].slice(1):"Ingen prognos"}.${r.nx?" Går igen från "+hh(r.nx.h)+(loc(r.nx.t).dn>loc(S.now).dn?" i morgon":"")+".":""}`;
+ $("best").textContent=r.w?"Bäst "+nar(r.w):`${r.y[0]?r.y[0][0].toUpperCase()+r.y[0].slice(1):"Ingen prognos"}.${r.nx?" Går igen från "+hh(r.nx.h)+(loc(r.nx.t).dn>loc(S.now).dn?" i morgon":"")+".":""}`;
  $("why").textContent=desc(r.w||r.L);
  $("grej").hidden=!r.g.length;$("grej").lastChild.innerHTML=r.g.map(a=>`<li>${a[0].toUpperCase()+a.slice(1)}</li>`).join("");
  const u=r.w||r.L,dr=m.d&&u.length&&(r.w||m.id=="ol"||m.id=="glogg")?m.d(u.reduce((a,x)=>a+x.T,0)/u.length,u[0].m,u[0].h>=18||u[0].h<4):[];
@@ -190,11 +194,11 @@ function draw(){
  const n=r.nu,isNow=n&&r.w&&r.w[0]!=n;$("nu").hidden=!isNow;if(isNow)$("nu").textContent=n.bad?`Just nu: vänta, ${n.bad}.`:n.g.length?`Vill du redan nu? Det går med ${och(n.g)}.`:"Går bra redan nu också.";
  $("art").innerHTML=m.a;$("snow").hidden=S.cm!=null||!["pulka","skid"].includes(m.id);winter();tip(m,r);
  $("th").textContent=m.n+" timme för timme";$("tim").hidden=false;
- $("hrs").innerHTML=r.L.map(x=>`<div class="s${x.s}">${N(x.T)}°<i></i>${hh(x.h)}</div>`).join("");
- $("lst").innerHTML=M.map(o=>{const z=judge(o,S.day);return`<button data-m="${o.id}" aria-pressed="${o==m}" style="background:${o.c[0]}!important;color:${o.c[1]}"><span>${o.n}</span><strong>${z.v}</strong><small>${z.w?span(z.w)+(z.g.length?" · "+z.g[0].split(/,| och /)[0]+(z.g.length>1?" +"+(z.g.length-1):""):""):z.y[0]||""}</small></button>`}).join("");
- S.txt=`${m.n} ${S.P.me?"hos mig":"i "+S.P.n} ${S.day?"i morgon":"i dag"}: ${r.v=="NEJ, MEN"?"NEJ, men det går med "+och(r.g):r.v}. ${$("best").textContent.replace(/\.$/,"")}.`;
+ $("hrs").innerHTML=r.L.map(x=>`<div class="s${x.s}">${N(x.T)}°<i></i>${x.t<=S.now?"Nu":hh(x.h)}</div>`).join("");
+ $("lst").innerHTML=M.map(o=>{const z=judge(o,S.day);return`<button data-m="${o.id}" aria-pressed="${o==m}" style="background:${o.c[0]}!important;color:${o.c[1]}"><span>${o.n}</span><strong>${z.v}</strong><small>${z.w?nar(z.w)+(z.g.length?" · "+z.g[0].split(/,| och /)[0]+(z.g.length>1?" +"+(z.g.length-1):""):""):z.y[0]||""}</small></button>`}).join("");
+ S.txt=`${m.n} ${S.P.me?"hos mig":"i "+S.P.n} ${dagord()}: ${r.v=="NEJ, MEN"?"NEJ, men det går med "+och(r.g):r.v}. ${r.w?"Bäst "+span(r.w):$("best").textContent.replace(/\.$/,"")}.`;
  const c=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(S.cre);
- $("note").textContent=DEMO?`Demo med sparad SMHI-prognos från ${c}. Den uppdateras inte.`:`Prognos från ${S.src=="om"?"Open-Meteo":"SMHI"}, ${c}${S.P.tz=="Europe/Stockholm"?"":" svensk tid. Klockslagen ovan är lokal tid"}.`}
+ $("note").textContent=`Det är ${klocka()} ${S.P.me?"hos dig":"i "+S.P.n}. `+(DEMO?`Det här är en demo: klockan är rätt, men vädret är en sparad SMHI-prognos från ${c}.`:`Prognos från ${S.src=="om"?"Open-Meteo":"SMHI"}, ${c}${S.P.tz=="Europe/Stockholm"?"":" svensk tid. Klockslagen ovan är lokal tid"}.`)}
 async function depth([la,lo]){
  if([5,6,7].includes(loc(Date.now()).m))return{cm:0,st:null};
  const A="https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8",g=async(u,ms)=>{const r=await fetch(u,{signal:AbortSignal.timeout(ms)});if(!r.ok)throw r.status;return r.json()};
@@ -211,13 +215,13 @@ function empty(q,b,w){S.B=null;$("q").textContent=q;$("v").textContent="";$("v")
 async function load(){
  const my=++req,P=S.P;S.B=null;S.cm=null;S.st=null;S.src="smhi";$("ort").textContent=P.n;$("alla").hidden=false;
  if(DEMO){const d=P.cc=="SE"&&DEMO.o[P.n];if(!d)return empty(`${P.n}, ${P.s}`,"Finns i den riktiga versionen.","Demon får inte hämta väder utifrån. Den har bara sparad prognos för Stockholm, Göteborg och Östersund.");
-  S.pos=d.pos;S.now=DEMO.t0;S.cre=new Date(DEMO.cre);S.cm=d.cm;S.st=d.st;S.B=blocks(d.v.map((a,i)=>({t:DEMO.t0+i*36e5,T:a[0],w:a[1],rh:a[2],c:a[3],mm:a[4],p:a[5],sy:a[6]})));return draw()}
+  S.pos=d.pos;S.now=Date.now();const t0=loc(S.now).dn*864e5,v=[d.v[0],d.v[0],...d.v];S.cre=new Date(DEMO.cre);S.cm=d.cm;S.st=d.st;S.B=blocks(v.map((a,i)=>({t:t0+(i-2)*36e5,T:a[0],w:a[1],rh:a[2],c:a[3],mm:a[4],p:a[5],sy:a[6]})));return draw()}
  $("q").textContent="Hämtar vädret";$("v").textContent="…";$("v").className="";["best","why","note","vin"].forEach(i=>$(i).textContent="");$("tip").hidden=$("dryck").hidden=$("grej").hidden=$("nu").hidden=true;
  // SMHI i Sverige, annars Open-Meteo. Svarar inte SMHI tar Open-Meteo över.
  const nord=P.cc=="SE"||(P.me&&P.la>55&&P.la<69.2&&P.lo>10.5&&P.lo<24.3);
  try{let d=null;if(nord)try{d=await smhi(P);if(d.ts.length<2)d=null}catch{}
   d??=await meteo(P);if(my!=req)return;
-  S.pos=[P.la,P.lo];S.now=Date.now();S.cre=d.cre;S.src=d.src;S.cm=d.cm;S.B=blocks(d.ts);if(!S.B.length)throw 0;draw();
+  S.pos=[P.la,P.lo];S.now=S.got=Date.now();S.cre=d.cre;S.src=d.src;S.cm=d.cm;S.B=blocks(d.ts);if(!S.B.length)throw 0;draw();
   if(d.src=="smhi")depth(S.pos).then(d=>{if(my==req&&S.B){S.cm=d.cm;S.st=d.st;draw()}}).catch(()=>{})}
  catch(e){if(my==req)empty("Vädertjänsten svarar inte just nu","Ingen prognos.",e==429?"Dagens gräns för väderhämtning är nådd. Försök igen i morgon.":"Välj ort igen för att försöka på nytt.")}}
 // --- ortväljare
@@ -246,7 +250,9 @@ $("snow").onclick=e=>{const b=e.target.closest("button");if(b){S.snow=b.dataset.
 $("lst").onclick=e=>{const b=e.target.closest("button");if(b){S.mode=b.dataset.m;ls.set("mode",S.mode);draw();scrollTo({top:0})}};
 $("cp").onclick=async()=>{if(!S.txt)return;try{await navigator.clipboard.writeText(S.txt);$("cp").textContent="Kopierat"}catch{$("cp").textContent="Gick inte att kopiera"}setTimeout(()=>$("cp").textContent="Kopiera svaret",1800)};
 if(!DEMO&&navigator.geolocation){$("geo").hidden=false;$("geo").onclick=()=>{$("geo").textContent="Letar …";navigator.geolocation.getCurrentPosition(p=>{$("geo").textContent="Använd min plats";pick({n:"Min plats",s:"",la:+p.coords.latitude.toFixed(2),lo:+p.coords.longitude.toFixed(2),cc:"",tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Stockholm",me:1})},()=>{$("geo").textContent="Fick ingen plats. Sök i stället."},{timeout:10000})}}
-if(!DEMO)document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.B&&Date.now()-S.now>18e5)load()});
+// Klockan går även när sidan ligger öppen: rita om varje minut, hämta ny prognos efter en halvtimme (demon: vid nytt dygn)
+const tick=()=>{if(document.hidden||!S.B)return;const n=Date.now(),a=loc(S.now),b=loc(n);if(DEMO?a.dn!=b.dn:n-S.got>18e5)return load();if(Math.floor(n/6e4)!=Math.floor(S.now/6e4)){S.now=n;draw()}};
+setInterval(tick,5e3);document.addEventListener("visibilitychange",tick);
 load();
 }
 </script></body></html>
