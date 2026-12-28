@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv" data-mode="skid"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Är det skidväder i dag? Snödjup och temperatur | Duger vädret</title>
+<meta name="description" content="Är det skidväder i dag? Välj ort och se uppmätt snödjup, bästa tiden i spåret och om det blir blött, kallt eller mörkt.">
+<link rel="canonical" href="https://mrschmidtg.github.io/duger-vadret/skidvader">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#e9f1f7">
+<link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Duger vädret"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:site_name" content="Duger vädret"><meta property="og:locale" content="sv_SE"><meta property="og:type" content="website"><meta property="og:url" content="https://mrschmidtg.github.io/duger-vadret/skidvader">
+<meta property="og:title" content="Är det skidväder i dag? Snödjup och temperatur | Duger vädret"><meta property="og:description" content="Är det skidväder i dag? Välj ort och se uppmätt snödjup, bästa tiden i spåret och om det blir blött, kallt eller mörkt."><meta property="og:image" content="https://mrschmidtg.github.io/duger-vadret/delning.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mrschmidtg.github.io/duger-vadret/#site", "name": "Duger vädret", "alternateName": "Duger vädret?", "url": "https://mrschmidtg.github.io/duger-vadret/", "inLanguage": "sv"}, {"@type": "WebPage", "name": "Är det skidväder i dag? Snödjup och temperatur", "url": "https://mrschmidtg.github.io/duger-vadret/skidvader", "description": "Är det skidväder i dag? Välj ort och se uppmätt snödjup, bästa tiden i spåret och om det blir blött, kallt eller mörkt.", "inLanguage": "sv", "isPartOf": {"@id": "https://mrschmidtg.github.io/duger-vadret/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Duger vädret", "item": "https://mrschmidtg.github.io/duger-vadret/"}, {"@type": "ListItem", "position": 2, "name": "Skidväder", "item": "https://mrschmidtg.github.io/duger-vadret/skidvader"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#17130d,#f6f2ea);--soft:light-dark(#6a6257,#b3aa9c);--line:light-dark(#e4ded3,#35312b);--h:#ffb81c;--hi:#2b1600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,select{font:600 16px Rubik,system-ui,sans-serif;color:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px;font-weight:900}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--h);color:var(--hi);padding-block:14px 26px;transition:background .25s}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.top b{font-weight:900;font-size:19px;margin-right:auto}
+.top button,.pill button{border:2px solid var(--hi);background:transparent;border-radius:999px;padding:0 14px}
+#ort{max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ort::after{content:"";display:inline-block;width:8px;height:8px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
+#dlg{width:min(560px,100vw);max-width:none;height:min(720px,100dvh);max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden}#dlg[open]{display:flex;flex-direction:column}#dlg::backdrop{background:#0009}
+@media(max-width:620px){#dlg{border-radius:0;height:100dvh;margin:0}}
+.sok{display:flex;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}.sok input{flex:1;font:16px Rubik,system-ui,sans-serif;height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.sok button,#geo{border:0;background:none;padding:0 8px}#res{overflow-y:auto;flex:1;padding:4px 8px 24px}#res h3{font-size:14px;font-weight:600;color:var(--soft);margin:16px 8px 4px}
+#res button,#geo{display:flex;width:100%;gap:10px;justify-content:space-between;align-items:baseline;text-align:left;border:0;background:none;border-radius:10px;padding:10px 8px;font-size:17px}#res button:hover{background:var(--line)}#res small{font-weight:400;font-size:14px;color:var(--soft);text-align:right}#res p{margin:14px 8px;color:var(--soft)}#geo{padding-inline:16px;color:inherit}
+.pill{display:flex;gap:6px;flex-wrap:wrap}button[aria-pressed=true]{background:var(--hi)!important;color:var(--h)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:12px 28px;align-items:center;padding-top:20px}
+.main h1{font-size:clamp(22px,4vw,32px);line-height:1.1;margin:0;font-weight:600}
+#v{font-size:clamp(76px,16vw,176px);line-height:.95;font-weight:900;letter-spacing:-.04em;margin:4px 0 8px}
+#v.long{font-size:clamp(60px,11vw,120px)}
+#tip{background:var(--hi);color:var(--h);border-radius:16px;padding:14px 18px;margin:16px 0 0;max-width:36em}#tip p{margin:0;font-weight:600;font-size:18px;line-height:1.35}#tip button{margin-top:10px;border:0;border-radius:999px;padding:0 18px;background:var(--h);color:var(--hi)}#best{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.2;margin:0 0 6px}#grej{background:var(--hi);color:var(--h);border-radius:16px;padding:14px 18px;margin:12px 0;max-width:36em}#dryck{border:2px solid var(--hi);border-radius:16px;padding:12px 18px;margin:14px 0 4px;max-width:36em}#dryck b{font-size:15px;font-weight:600}#dryck ul{margin:4px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.4}#grej b{font-size:15px;font-weight:600}#grej ul{margin:4px 0 0;padding-left:20px;font-size:18px;font-weight:600;line-height:1.35}#grej li{padding:3px 0}#why,#vin,#nu{margin:4px 0 0;font-size:16px;max-width:36em}
+#art svg{width:100%;height:auto;max-height:380px;display:block}
+#snow{margin-top:14px}#snow p{margin:0 0 6px;font-weight:600}
+@media(max-width:620px){.main{grid-template-columns:minmax(0,1fr)}#art{order:-1}#art svg{height:200px}}
+#note{margin:14px 0 0;font-size:14px}
+</style>
+<header class="hero band"><div class="in">
+<div class="top"><b>Duger vädret?</b><button id="ort" aria-haspopup="dialog">Stockholm</button>
+<div class="pill" id="dag"><button data-d="0">I dag</button><button data-d="1">I morgon</button></div></div>
+<div class="main" aria-live="polite"><div><h1 id="q">Är det skidväder i dag?</h1><div id="v">…</div><p id="best">Hämtar vädret</p><div id="grej" hidden><b>Det går med</b><ul></ul></div><p id="why"></p><p id="nu" hidden></p><div id="dryck" hidden><b>Gott att dricka</b><ul></ul></div><p id="vin" hidden></p><div id="tip" hidden><p></p><button hidden></button></div>
+<div id="snow" hidden><p>Ligger det snö hos dig?</p><div class="pill"><button data-s="ja">Ja</button><button data-s="nej">Nej</button><button data-s="?">Vet inte</button></div></div></div>
+<div id="art"></div></div>
+<p id="note"></p></div></header>
+<style>
+#tim{padding-block:26px 6px}.hrs{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;padding-bottom:6px}
+.hrs div{flex:1 0 34px;text-align:center;font-size:13px}.hrs i{display:block;border-radius:6px;margin:4px 0;background:var(--line)}
+.hrs .s2 i{height:74px;background:#1c9b4b}.hrs .s1 i{height:44px;background:#f0a500}.hrs .s0 i{height:16px;background:light-dark(#c9c1b4,#5a544b)}
+.key{color:var(--soft);font-size:14px;margin:6px 0 0}
+#alla{padding-block:26px}.lst{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.lst a{text-decoration:none;display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;border:0;border-radius:14px;padding:12px 16px;align-items:center}
+.lst strong{font-size:20px;font-weight:900;grid-row:span 2}.lst small{font-weight:400;font-size:14px}
+.lst a[aria-current]{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<main><section class="band" id="tim"><div class="in"><h2 id="th">Timme för timme</h2><div class="hrs" id="hrs"></div><p class="key">Hög grön: går direkt. Mellan: går med rätt utrustning. Låg grå: vänta. Siffran är grader.</p></div></section>
+<section class="band" id="alla"><div class="in"><h2>Vad duger vädret till då?</h2><nav class="lst" id="lst" aria-label="Alla väderlägen"><a href="olvader" data-m="ol" style="background:#ffb81c!important;color:#2b1600"><span>Ölväder</span></a><a href="tvattvader" data-m="tvatt" style="background:#8fd3ff!important;color:#06243d"><span>Tvättväder</span></a><a href="pulkavader" data-m="pulka" style="background:#d8351f!important;color:#ffffff"><span>Pulkaväder</span></a><a href="cykelvader" data-m="cykel" style="background:#16b89f!important;color:#00231e"><span>Cykelväder</span></a><a href="gloggvader" data-m="glogg" style="background:#7b1338!important;color:#ffffff"><span>Glöggväder</span></a><a href="picknickvader" data-m="picknick" style="background:#ff9db0!important;color:#3a0512"><span>Picknickväder</span></a><a href="stjarnvader" data-m="stjarnor" style="background:#171c58!important;color:#ffffff"><span>Stjärnväder</span></a><a href="biltvattvader" data-m="bil" style="background:#2459f0!important;color:#ffffff"><span>Biltvättväder</span></a><a href="badvader" data-m="bad" style="background:#00a5c8!important;color:#00222b"><span>Badväder</span></a><a href="skidvader" data-m="skid" style="background:#e9f1f7!important;color:#0c2740"><span>Skidväder</span></a><a href="drakvader" data-m="drake" style="background:#ff7a1a!important;color:#2b1100"><span>Drakväder</span></a></nav>
+<p style="margin:16px 0 0"><button id="cp" style="border:2px solid var(--ink);background:none;border-radius:999px;padding:0 18px">Kopiera svaret</button></p></div></section>
+<section class="band" id="gu"><div class="in" id="guide"><h2>Hur mycket snö behövs för längdskidor?</h2><p>Med 15 centimeter snö kan du använda dina vanliga skidor utan att oroa dig för stenar. Sidan hämtar uppmätt snödjup från SMHI:s närmaste station, men den vet inte om spåret är draget.</p><h3>Då går det utan extra utrustning</h3><p>Minst 15 centimeter snö, mellan 12 minusgrader och noll, vind på högst 7 meter per sekund och ljust ute.</p><h3>Det går ändå, med rätt utrustning</h3><table><thead><tr><th scope="col">Väder</th><th scope="col">Det går med</th></tr></thead><tbody><tr><th scope="row">5 till 15 centimeter snö</th><td>Gamla skidor som tål grus</td></tr><tr><th scope="row">Under 5 centimeter, högst 1 grad</th><td>Konstsnöspår eller skidtunnel</td></tr><tr><th scope="row">Under 5 centimeter, varmare än 1 grad</th><td>Rullskidor och hjälm</td></tr><tr><th scope="row">Plusgrader och snö</th><td>Skinskidor eller klister</td></tr><tr><th scope="row">Kallare än 12 minusgrader</th><td>Ansiktsskydd och tjocka vantar</td></tr><tr><th scope="row">Mörkt</th><td>Pannlampa och reflexväst</td></tr><tr><th scope="row">Tätt snöfall</th><td>Skidglasögon</td></tr></tbody></table><h3>Var ser jag om spåret är draget?</h3><p>Kommunen eller skidklubben brukar visa spårstatus på sin webbplats. Kontrollera den innan du åker.</p><h3>Gäller svaret även slalom?</h3><p>Nej, gränserna är satta för längdskidor. Skidanläggningar har egen snö och egna rapporter om öppna liftar.</p></div></section></main>
+<style>#gu{padding-block:10px 30px}#guide{max-width:720px;margin:0}@media(min-width:1112px){#guide{margin-left:calc((100% - 1080px)/2)}}#guide h2{margin-top:18px}#guide h3{font-size:18px;line-height:1.3;margin:22px 0 4px}#guide p{margin:0 0 10px}#guide table{width:100%;border-collapse:collapse;margin:6px 0}#guide th,#guide td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);width:50%}#guide thead th{font-size:14px;color:var(--soft)}#guide tbody th{font-weight:400}#guide td{font-weight:600}footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:15px;color:var(--soft)}footer p{margin:0 0 10px;max-width:66ch}</style>
+<dialog id="dlg" aria-label="Välj ort"><div class="sok"><input id="sok" type="search" placeholder="Sök ort i Sverige eller världen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Sök ort"><button id="stang">Stäng</button></div><button id="geo" hidden>Använd min plats</button><div id="res"></div></dialog>
+<footer class="band"><div class="in"><p><b>Grillväder?</b> Det svarar vi inte på än, för vi kan inte kontrollera eldningsförbud. Titta i appen Brandrisk Ute eller hos <a href="https://www.krisinformation.se">Krisinformation</a> först.</p>
+<p>Gränserna och utrustningen är våra egna bedömningar, inte vetenskap. Bada aldrig ensam i kallt vatten eller i mörker, och gå inte ut på is du inte har kontrollerat. Dryckestips med alkohol gäller dig som är vuxen och inte ska köra. Vid oväder gäller <a href="https://www.smhi.se/vader">SMHI:s varningar</a>, inte vi.</p>
+<p>I Sverige: prognos och snödjup från SMHI, licens CC BY 4.0. Snödjupet mäts en gång per dygn vid närmaste station, så din backe kan se annorlunda ut. I övriga världen: <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0, där snödjupet är beräknat. Ortnamn: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Alla klockslag är lokal tid på orten. Svaren är vår egen bearbetning.</p>
+<p>Sidan har inga kakor och samlar inte in något. Ortval sparas bara i din webbläsare. Platsen eller ortnamnet du väljer skickas till vädertjänsterna, och typsnittet hämtas från Google.</p>
+<p>© 2026 Duger vädret. Alla rättigheter förbehållna.</p></div></footer>
+<script src="app.js?v=202612280049"></script></body></html>

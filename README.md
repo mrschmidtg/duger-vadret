@@ -1,5 +1,7 @@
 # Duger vädret?
 
+**Öppna sidan: https://mrschmidtg.github.io/duger-vadret/**
+
 Webbsida som svarar på om vädret duger till öl, tvätt, pulka, cykel med mera, dygnet runt, och vilken utrustning som behövs.
 
 - Prognos och snödjup i Sverige: SMHI (CC BY 4.0)
